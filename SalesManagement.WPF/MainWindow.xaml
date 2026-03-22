@@ -1,0 +1,219 @@
+﻿<Window x:Class="SalesManagement.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система управління продажами" 
+        Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+
+        <Border Grid.Row="0" 
+                Background="#2C3E50" 
+                CornerRadius="5" 
+                Margin="0,0,0,10"
+                Padding="10">
+            <TextBlock Text="Система управління продажами" 
+                       Foreground="White" 
+                       FontSize="22" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+
+        <WrapPanel Grid.Row="1" 
+                   Margin="0,0,0,15" 
+                   HorizontalAlignment="Center">
+            <Button x:Name="BtnBuyers" 
+                    Content="📋 Покупці" 
+                    Click="BtnBuyers_Click" 
+                    Width="120" 
+                    Height="40"
+                    Background="#3498DB"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Margin="5"/>
+            <Button x:Name="BtnSellers" 
+                    Content="👨‍💼 Продавці" 
+                    Click="BtnSellers_Click" 
+                    Width="120" 
+                    Height="40"
+                    Background="#3498DB"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Margin="5"/>
+            <Button x:Name="BtnSales" 
+                    Content="💰 Всі продажі" 
+                    Click="BtnSales_Click" 
+                    Width="120" 
+                    Height="40"
+                    Background="#3498DB"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Margin="5"/>
+            <Button x:Name="BtnSalesBySeller" 
+                    Content="🔍 Продажі продавця" 
+                    Click="BtnSalesBySeller_Click" 
+                    Width="150" 
+                    Height="40"
+                    Background="#27AE60"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Margin="5"/>
+            <Button x:Name="BtnSalesByAmount" 
+                    Content="💰 Продажі > суми" 
+                    Click="BtnSalesByAmount_Click" 
+                    Width="150" 
+                    Height="40"
+                    Background="#27AE60"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Margin="5"/>
+            <Button x:Name="BtnMinMax" 
+                    Content="📊 Мін/Макс покупки" 
+                    Click="BtnMinMax_Click" 
+                    Width="150" 
+                    Height="40"
+                    Background="#E67E22"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Margin="5"/>
+            <Button x:Name="BtnFirstSale" 
+                    Content="⭐ Перший продаж" 
+                    Click="BtnFirstSale_Click" 
+                    Width="150" 
+                    Height="40"
+                    Background="#E67E22"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Margin="5"/>
+        </WrapPanel>
+
+
+        <Border Grid.Row="2" 
+                Background="White" 
+                CornerRadius="5" 
+                BorderBrush="#BDC3C7" 
+                BorderThickness="1"
+                Padding="10"
+                Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock x:Name="TitleTextBlock" 
+                               Text="Список покупців" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               Foreground="#2C3E50"/>
+                    <TextBlock x:Name="CountTextBlock" 
+                               Text="" 
+                               FontSize="14"
+                               Foreground="#7F8C8D"
+                               Margin="10,0,0,0"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+
+                <StackPanel x:Name="InputPanel" Grid.Row="1" Orientation="Horizontal">
+
+                    <StackPanel x:Name="SellerSearchPanel" Orientation="Horizontal" Visibility="Collapsed">
+                        <TextBlock Text="Ім'я продавця:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtSellerFirstName" Width="120" Margin="0,0,10,0" Padding="5"/>
+                        <TextBlock Text="Прізвище:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtSellerLastName" Width="120" Margin="0,0,10,0" Padding="5"/>
+                        <Button x:Name="BtnSearchSeller" 
+                                Content="🔍 Пошук" 
+                                Click="BtnSearchSeller_Click" 
+                                Width="80" 
+                                Height="30"
+                                Background="#3498DB"
+                                Foreground="White"
+                                Margin="5,0"/>
+                    </StackPanel>
+
+
+                    <StackPanel x:Name="AmountFilterPanel" Orientation="Horizontal" Visibility="Collapsed">
+                        <TextBlock Text="Мінімальна сума:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtMinAmount" Width="120" Margin="0,0,10,0" Padding="5"/>
+                        <Button x:Name="BtnFilterAmount" 
+                                Content="💰 Фільтрувати" 
+                                Click="BtnFilterAmount_Click" 
+                                Width="100" 
+                                Height="30"
+                                Background="#27AE60"
+                                Foreground="White"
+                                Margin="5,0"/>
+                    </StackPanel>
+
+
+                    <StackPanel x:Name="BuyerSearchPanel" Orientation="Horizontal" Visibility="Collapsed">
+                        <TextBlock Text="Ім'я покупця:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtBuyerFirstName" Width="120" Margin="0,0,10,0" Padding="5"/>
+                        <TextBlock Text="Прізвище:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtBuyerLastName" Width="120" Margin="0,0,10,0" Padding="5"/>
+                        <Button x:Name="BtnSearchBuyer" 
+                                Content="📊 Показати" 
+                                Click="BtnSearchBuyer_Click" 
+                                Width="100" 
+                                Height="30"
+                                Background="#E67E22"
+                                Foreground="White"
+                                Margin="5,0"/>
+                    </StackPanel>
+
+
+                    <StackPanel x:Name="FirstSalePanel" Orientation="Horizontal" Visibility="Collapsed">
+                        <TextBlock Text="Ім'я продавця:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtFirstSaleFirstName" Width="120" Margin="0,0,10,0" Padding="5"/>
+                        <TextBlock Text="Прізвище:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtFirstSaleLastName" Width="120" Margin="0,0,10,0" Padding="5"/>
+                        <Button x:Name="BtnShowFirstSale" 
+                                Content="⭐ Показати" 
+                                Click="BtnShowFirstSale_Click" 
+                                Width="100" 
+                                Height="30"
+                                Background="#E67E22"
+                                Foreground="White"
+                                Margin="5,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+
+        <DataGrid x:Name="DataGridItems" 
+                  Grid.Row="3" 
+                  AutoGenerateColumns="True" 
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="True"
+                  AlternatingRowBackground="#F0F0F0"
+                  FontSize="13"
+                  Background="White"
+                  BorderBrush="#BDC3C7"
+                  RowHeight="35"
+                  Margin="0,0,0,5"/>
+
+
+        <StatusBar Grid.Row="4" 
+                   Background="#2C3E50" 
+                   Foreground="White"
+                   Padding="5">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTextBlock" Text="✅ Готовий до роботи"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
